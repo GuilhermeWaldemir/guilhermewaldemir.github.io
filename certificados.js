@@ -59,7 +59,7 @@ const CERTIFICADOS = [
   },
   {
     titulo: "Bootcamp Itaú: Java com Inteligência Artificial (boas-vindas)",
-    instituicao: "DIO · Itaú",
+    instituicao: "DIO",
     carga: "1h",
     tags: ["Java", "IA"],
     arquivo: "assets/certificados/bootcamp-itau-java-ia-dio.pdf",
@@ -100,8 +100,8 @@ const CERTIFICADOS = [
     arquivo: "assets/certificados/ia-pmes-bradesco.pdf",
   },
   {
-    titulo: "Prompting Responsável: Maximizar a IA no seu Negócio",
-    instituicao: "Santander Open Academy · Microsoft e Founderz",
+    titulo: "Prompting Responsável: Maximizar a IA no seu Negócio (Microsoft)",
+    instituicao: "Santander Open Academy",
     carga: "8h",
     tags: ["IA", "Prompting"],
     arquivo: "assets/certificados/prompting-responsavel-santander.pdf",
@@ -158,7 +158,11 @@ const CERTIFICADOS = [
 ];
 
 // ------------------------------------------------------------
-// Daqui para baixo é a montagem dos cartões na tela.
+// Daqui para baixo é a montagem da lista na tela.
+//
+// Os certificados são agrupados por instituição. Os grupos aparecem
+// em ordem de total de horas (do maior para o menor) e, dentro de
+// cada grupo, os cursos seguem a ordem da lista acima.
 // ------------------------------------------------------------
 (function montarCertificados() {
   const grid = document.getElementById("cert-grid");
@@ -175,50 +179,62 @@ const CERTIFICADOS = [
 
   // textContent (em vez de innerHTML) evita que um texto com < ou >
   // quebre a página ou injete HTML indesejado.
-  const texto = (tag, classe, valor) => {
+  const criar = (tag, classe, valor) => {
     const el = document.createElement(tag);
     if (classe) el.className = classe;
-    el.textContent = valor;
+    if (valor != null) el.textContent = valor;
     return el;
   };
 
+  const link = (classe, href, valor) => {
+    const a = criar("a", classe, valor);
+    a.href = href;
+    a.target = "_blank";
+    a.rel = "noopener";
+    return a;
+  };
+
+  // "16h" -> 16. Se a carga estiver vazia ou fora do padrão, conta 0.
+  const horas = (cert) => parseInt(cert.carga, 10) || 0;
+
+  // Map guarda a ordem de inserção: cada instituição aparece
+  // uma vez, com a lista dos seus cursos.
+  const grupos = new Map();
   for (const cert of CERTIFICADOS) {
-    const card = document.createElement("article");
-    card.className = "cert-card";
+    if (!grupos.has(cert.instituicao)) grupos.set(cert.instituicao, []);
+    grupos.get(cert.instituicao).push(cert);
+  }
 
-    card.append(texto("h4", null, cert.titulo));
-    card.append(texto("p", "cert-org", cert.instituicao));
+  const totalHoras = (lista) => lista.reduce((soma, c) => soma + horas(c), 0);
+  const ordenados = [...grupos].sort((a, b) => totalHoras(b[1]) - totalHoras(a[1]));
 
-    const meta = [cert.data, cert.carga].filter(Boolean).join(" · ");
-    if (meta) card.append(texto("p", "cert-meta", meta));
+  for (const [instituicao, lista] of ordenados) {
+    const grupo = criar("section", "cert-grupo");
 
-    if (Array.isArray(cert.tags) && cert.tags.length) {
-      const tags = document.createElement("ul");
-      tags.className = "tags cert-tags";
-      for (const t of cert.tags) tags.append(texto("li", null, t));
-      card.append(tags);
+    const topo = criar("header", "cert-grupo-topo");
+    topo.append(criar("h3", null, instituicao));
+    const qtd = lista.length === 1 ? "1 curso" : `${lista.length} cursos`;
+    topo.append(criar("span", "cert-grupo-total", `${qtd} · ${totalHoras(lista)}h`));
+    grupo.append(topo);
+
+    // Um cartão por curso. A instituição já está no topo do grupo,
+    // então o cartão só tem o nome, as horas e os links.
+    const ul = criar("ul", "cert-lista");
+    for (const cert of lista) {
+      const li = criar("li", "cert-card");
+      li.append(criar("h4", null, cert.titulo));
+
+      const rodape = criar("div", "cert-rodape");
+      rodape.append(criar("span", "cert-horas", cert.carga || ""));
+      const links = criar("div", "cert-links");
+      if (cert.arquivo) links.append(link(null, cert.arquivo, "Ver certificado"));
+      if (cert.link) links.append(link(null, cert.link, "Validar"));
+      rodape.append(links);
+      li.append(rodape);
+
+      ul.append(li);
     }
-
-    const links = document.createElement("div");
-    links.className = "cert-links";
-    if (cert.arquivo) {
-      const a = document.createElement("a");
-      a.href = cert.arquivo;
-      a.target = "_blank";
-      a.rel = "noopener";
-      a.textContent = "Ver certificado";
-      links.append(a);
-    }
-    if (cert.link) {
-      const a = document.createElement("a");
-      a.href = cert.link;
-      a.target = "_blank";
-      a.rel = "noopener";
-      a.textContent = "Validar";
-      links.append(a);
-    }
-    if (links.children.length) card.append(links);
-
-    grid.append(card);
+    grupo.append(ul);
+    grid.append(grupo);
   }
 })();

@@ -521,28 +521,46 @@ p.todo { display: block; padding: 10px 14px; }
 /* =========================================================
    Certificados
    ========================================================= */
-.cert-grid {
+/* Certificados agrupados por instituição, com cartões compactos
+   dentro de cada grupo. */
+.cert-grid { display: grid; gap: 34px; }
+
+.cert-grupo-topo {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.cert-grupo-topo h3 { margin: 0; } /* usa o rótulo padrão de h3 do site */
+.cert-grupo-total { font: 12px var(--mono); color: var(--text-3); white-space: nowrap; }
+
+.cert-lista {
+  list-style: none; margin: 0; padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 10px;
 }
 
 .cert-card {
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: 10px;
   background: var(--surface);
-  padding: 18px;
-  display: flex; flex-direction: column; gap: 6px;
+  padding: 12px 14px;
+  display: flex; flex-direction: column; gap: 10px;
 }
-.cert-card h4 { margin: 0; font-size: 15.5px; font-weight: 600; letter-spacing: -0.01em; }
-.cert-org { font-size: 14px; color: var(--text-2); }
-.cert-meta { font: 12px var(--mono); color: var(--text-3); }
-.cert-tags { margin-top: 6px; }
-.cert-tags li { padding: 5px 8px; font-size: 12px; }
+.cert-card h4 { margin: 0; font-size: 14px; font-weight: 500; line-height: 1.4; }
 
-.cert-links { display: flex; gap: 14px; margin-top: auto; padding-top: 12px; }
+/* O rodapé vai para o fim do cartão: em cartões de alturas diferentes
+   na mesma linha, horas e links ficam alinhados. */
+.cert-rodape {
+  margin-top: auto;
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+}
+.cert-horas { font: 12px var(--mono); color: var(--text-3); }
+
+.cert-links { display: flex; gap: 12px; }
 .cert-links a {
-  font-size: 13.5px; font-weight: 500; text-decoration: none;
+  font-size: 12.5px; font-weight: 500; text-decoration: none;
   color: var(--accent);
 }
 .cert-links a:hover { text-decoration: underline; }

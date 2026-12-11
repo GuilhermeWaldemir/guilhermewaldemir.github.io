@@ -78,13 +78,13 @@
       color: #bfc3d4;
     }
 
-    .lateral { padding: 8mm 7mm 8mm; }
+    .lateral { padding: 7mm 7mm 3mm; }
     .lateral h2 {
       margin: 0 0 3mm;
       font-size: 10.5pt; font-weight: 700;
       letter-spacing: .16em; text-transform: uppercase;
     }
-    .lateral section + section { margin-top: 6mm; }
+    .lateral section + section { margin-top: 4.5mm; }
     .lateral hr { border: 0; border-top: 1px solid var(--linha); margin: 0 0 3mm; }
 
     .contato { list-style: none; margin: 0; padding: 0; font-size: 8.8pt; }
@@ -99,9 +99,18 @@
       background: var(--escuro);
     }
 
-    .cert { font-size: 8.6pt; margin-bottom: 3mm; }
-    .cert b { display: block; font-weight: 600; }
-    .cert span { color: var(--suave); }
+    /* Competências em duas colunas: são itens curtos, e o espaço
+       economizado vai para a lista de certificados. */
+    .lista.duas-colunas { columns: 2; column-gap: 3mm; }
+    .lista.duas-colunas li { break-inside: avoid; }
+
+    /* Certificados agrupados por instituição, para caberem na folha A4. */
+    .cert-grupo { font-size: 7.8pt; line-height: 1.3; margin-bottom: 2.6mm; }
+    .cert-grupo b { display: block; font-weight: 600; margin-bottom: .8mm; }
+    .cert-grupo ul { list-style: none; margin: 0; padding: 0; }
+    .cert-grupo li { margin-bottom: .7mm; }
+    .cert-grupo p { margin: 0; }
+    .cert-grupo span { color: var(--suave); white-space: nowrap; }
 
     .principal { padding: 7mm 11mm 7mm 9mm; }
     .principal section + section { margin-top: 4.4mm; }
@@ -173,7 +182,7 @@
       <section>
         <h2>Skills</h2>
         <hr>
-        <ul class="lista">
+        <ul class="lista duas-colunas">
           <li>Java</li>
           <li>JavaScript and TypeScript</li>
           <li>Python</li>
@@ -198,17 +207,36 @@
       <section>
         <h2>Certifications</h2>
         <hr>
-        <div class="cert">
-          <b>Algorithms and Programming Specialist</b>
-          <span>São Judas Tadeu University · 160 h · 2026</span>
+        <div class="cert-grupo">
+          <b>São Judas Tadeu University</b>
+          <ul>
+            <li>Algorithms and Programming Specialist <span>(160h)</span></li>
+            <li>Fundamentals of UX Design and HCI <span>(160h)</span></li>
+          </ul>
         </div>
-        <div class="cert">
-          <b>Fundamentals of UX Design and Human-Computer Interaction</b>
-          <span>São Judas Tadeu University · 160 h · 2026</span>
+        <div class="cert-grupo">
+          <b>Bradesco Foundation · Escola Virtual</b>
+          <p>
+            AI-900: Azure AI Fundamentals <span>(16h)</span>; AI Solutions on GitHub <span>(15h)</span>;
+            AI Fluency <span>(4h)</span>; AI for SMBs <span>(4h)</span>;
+            AI in Practice: Structured Data <span>(2h)</span>; Intro to Scratch <span>(6h)</span>;
+            Excel 2016 Intermediate <span>(20h)</span>; Excel in Practice <span>(16h)</span>;
+            Word 2016 Intermediate <span>(12h)</span>
+          </p>
         </div>
-        <div class="cert">
-          <b>Python</b>
-          <span>Santander Open Academy · 8 h · 2026</span>
+        <div class="cert-grupo">
+          <b>DIO</b>
+          <p>
+            Modern AI Fundamentals: ML, LLMs, Generative AI and Agents <span>(2h)</span>;
+            Studies and Career with AI <span>(2h)</span>; Itaú Bootcamp: Java with AI <span>(1h)</span>
+          </p>
+        </div>
+        <div class="cert-grupo">
+          <b>Santander Open Academy</b>
+          <p>
+            Python <span>(8h)</span>; Responsible Prompting (Microsoft) <span>(8h)</span>; Excel <span>(8h)</span>;
+            English Fundamentals <span>(8h)</span>; Digital Advertising: Data, AI and Legality <span>(8h)</span>
+          </p>
         </div>
       </section>
     </aside>
@@ -290,7 +318,7 @@
             <span class="item-titulo">Bachelor of Science in Computer Science</span>
             <span class="item-data">2026 – present</span>
           </div>
-          <div class="item-sub">São Judas Tadeu University · 2nd semester · expected graduation Dec 2030</div>
+          <div class="item-sub">São Judas Tadeu University · 3rd semester · expected graduation Dec 2030</div>
           <ul class="bullets">
             <li>Current coursework: Applied Computational Mathematics; Software Design and Engineering.</li>
           </ul>

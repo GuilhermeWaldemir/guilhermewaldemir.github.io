@@ -23,7 +23,6 @@ const CERTIFICADOS = [
   {
     titulo: "Especialista em Algoritmos e Programação",
     instituicao: "Universidade São Judas Tadeu",
-    data: "jul. 2026",
     carga: "160h",
     tags: ["Algoritmos", "Lógica de programação"],
     link: "https://cloudapp.animaeducacao.com.br/validador-documento/?code=9c71fd13467d48c1bad84f64b73753d5",
@@ -32,7 +31,6 @@ const CERTIFICADOS = [
   {
     titulo: "Fundamentos em UX Design e Interação Humano-Computador",
     instituicao: "Universidade São Judas Tadeu",
-    data: "jul. 2026",
     carga: "160h",
     tags: ["UX", "IHC"],
     link: "https://cloudapp.animaeducacao.com.br/validador-documento/?code=d6deef279d6444d98303a17f0bfc889e",
@@ -41,7 +39,6 @@ const CERTIFICADOS = [
   {
     titulo: "Python",
     instituicao: "Santander Open Academy",
-    data: "ago. 2026",
     carga: "8h",
     tags: ["Python"],
     arquivo: "assets/certificados/python.pdf",
@@ -49,7 +46,6 @@ const CERTIFICADOS = [
   {
     titulo: "AI-900: Fundamentos de IA no Azure",
     instituicao: "Fundação Bradesco · Escola Virtual",
-    data: "dez. 2026",
     carga: "16h",
     tags: ["Azure", "IA"],
     arquivo: "assets/certificados/ai-900-azure-bradesco.pdf",
@@ -57,7 +53,6 @@ const CERTIFICADOS = [
   {
     titulo: "Soluções de IA no GitHub",
     instituicao: "Fundação Bradesco · Escola Virtual",
-    data: "dez. 2026",
     carga: "15h",
     tags: ["GitHub", "IA"],
     arquivo: "assets/certificados/solucoes-ia-github-bradesco.pdf",
@@ -65,7 +60,6 @@ const CERTIFICADOS = [
   {
     titulo: "Bootcamp Itaú: Java com Inteligência Artificial (boas-vindas)",
     instituicao: "DIO · Itaú",
-    data: "nov. 2026",
     carga: "1h",
     tags: ["Java", "IA"],
     arquivo: "assets/certificados/bootcamp-itau-java-ia-dio.pdf",
@@ -73,7 +67,6 @@ const CERTIFICADOS = [
   {
     titulo: "Fundamentos da IA Moderna: Machine Learning, LLMs, IA Generativa e Agentes",
     instituicao: "DIO",
-    data: "nov. 2026",
     carga: "2h",
     tags: ["Machine Learning", "LLMs"],
     arquivo: "assets/certificados/fundamentos-ia-moderna-dio.pdf",
@@ -81,7 +74,6 @@ const CERTIFICADOS = [
   {
     titulo: "Potencializando Seus Estudos e Carreira com IA (Chatbots, Copilotos e Agentes)",
     instituicao: "DIO",
-    data: "nov. 2026",
     carga: "2h",
     tags: ["IA"],
     arquivo: "assets/certificados/estudos-carreira-ia-dio.pdf",
@@ -89,7 +81,6 @@ const CERTIFICADOS = [
   {
     titulo: "Fluência em Inteligência Artificial",
     instituicao: "Fundação Bradesco · Escola Virtual",
-    data: "dez. 2026",
     carga: "4h",
     tags: ["IA"],
     arquivo: "assets/certificados/fluencia-ia-bradesco.pdf",
@@ -97,7 +88,6 @@ const CERTIFICADOS = [
   {
     titulo: "IA na Prática: Como Dados Bem Estruturados Fazem a Diferença",
     instituicao: "Fundação Bradesco · Escola Virtual",
-    data: "dez. 2026",
     carga: "2h",
     tags: ["IA", "Dados"],
     arquivo: "assets/certificados/ia-dados-estruturados-bradesco.pdf",
@@ -105,7 +95,6 @@ const CERTIFICADOS = [
   {
     titulo: "Inteligência Artificial para Pequenas e Médias Empresas",
     instituicao: "Fundação Bradesco · Escola Virtual",
-    data: "dez. 2026",
     carga: "4h",
     tags: ["IA"],
     arquivo: "assets/certificados/ia-pmes-bradesco.pdf",
@@ -113,7 +102,6 @@ const CERTIFICADOS = [
   {
     titulo: "Prompting Responsável: Maximizar a IA no seu Negócio",
     instituicao: "Santander Open Academy · Microsoft e Founderz",
-    data: "dez. 2026",
     carga: "8h",
     tags: ["IA", "Prompting"],
     arquivo: "assets/certificados/prompting-responsavel-santander.pdf",
@@ -121,7 +109,6 @@ const CERTIFICADOS = [
   {
     titulo: "Introdução ao Scratch: Linguagem de Programação na Computação Criativa",
     instituicao: "Fundação Bradesco · Escola Virtual",
-    data: "dez. 2026",
     carga: "6h",
     tags: ["Lógica de programação"],
     arquivo: "assets/certificados/scratch-bradesco.pdf",
@@ -129,7 +116,6 @@ const CERTIFICADOS = [
   {
     titulo: "Microsoft Excel 2016: Intermediário",
     instituicao: "Fundação Bradesco · Escola Virtual",
-    data: "dez. 2026",
     carga: "20h",
     tags: ["Excel"],
     arquivo: "assets/certificados/excel-2016-intermediario-bradesco.pdf",
@@ -137,7 +123,6 @@ const CERTIFICADOS = [
   {
     titulo: "Excel na Prática",
     instituicao: "Fundação Bradesco · Escola Virtual",
-    data: "dez. 2026",
     carga: "16h",
     tags: ["Excel"],
     arquivo: "assets/certificados/excel-na-pratica-bradesco.pdf",
@@ -145,7 +130,6 @@ const CERTIFICADOS = [
   {
     titulo: "Excel",
     instituicao: "Santander Open Academy",
-    data: "dez. 2026",
     carga: "8h",
     tags: ["Excel"],
     arquivo: "assets/certificados/excel-santander.pdf",
@@ -153,7 +137,6 @@ const CERTIFICADOS = [
   {
     titulo: "Microsoft Word 2016: Intermediário",
     instituicao: "Fundação Bradesco · Escola Virtual",
-    data: "dez. 2026",
     carga: "12h",
     tags: ["Word"],
     arquivo: "assets/certificados/word-2016-intermediario-bradesco.pdf",
@@ -161,7 +144,6 @@ const CERTIFICADOS = [
   {
     titulo: "English Fundamentals: Boost your Job Search and CV",
     instituicao: "Santander Open Academy",
-    data: "dez. 2026",
     carga: "8h",
     tags: ["Inglês"],
     arquivo: "assets/certificados/english-fundamentals-santander.pdf",
@@ -169,7 +151,6 @@ const CERTIFICADOS = [
   {
     titulo: "Publicidade Digital: Dados, IA e Legalidade",
     instituicao: "Santander Open Academy",
-    data: "dez. 2026",
     carga: "8h",
     tags: ["Marketing digital", "IA"],
     arquivo: "assets/certificados/publicidade-digital-santander.pdf",

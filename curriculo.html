@@ -84,14 +84,14 @@
     }
 
     /* ---------- barra lateral ---------- */
-    .lateral { padding: 8mm 7mm 8mm; }
+    .lateral { padding: 7mm 7mm 3mm; }
 
     .lateral h2 {
       margin: 0 0 3mm;
       font-size: 10.5pt; font-weight: 700;
       letter-spacing: .16em; text-transform: uppercase;
     }
-    .lateral section + section { margin-top: 6mm; }
+    .lateral section + section { margin-top: 4.5mm; }
     .lateral hr {
       border: 0; border-top: 1px solid var(--linha);
       margin: 0 0 3mm;
@@ -109,9 +109,19 @@
       background: var(--escuro);
     }
 
-    .cert { font-size: 8.6pt; margin-bottom: 3mm; }
-    .cert b { display: block; font-weight: 600; }
-    .cert span { color: var(--suave); }
+    /* Competências em duas colunas: são itens curtos, e o espaço
+       economizado vai para a lista de certificados. */
+    .lista.duas-colunas { columns: 2; column-gap: 3mm; }
+    .lista.duas-colunas li { break-inside: avoid; }
+
+    /* Certificados agrupados por instituição: uma linha por curso,
+       para caberem todos na folha A4. */
+    .cert-grupo { font-size: 7.8pt; line-height: 1.3; margin-bottom: 2.6mm; }
+    .cert-grupo b { display: block; font-weight: 600; margin-bottom: .8mm; }
+    .cert-grupo ul { list-style: none; margin: 0; padding: 0; }
+    .cert-grupo li { margin-bottom: .7mm; }
+    .cert-grupo p { margin: 0; }
+    .cert-grupo span { color: var(--suave); white-space: nowrap; }
 
     /* ---------- coluna principal ---------- */
     .principal { padding: 7mm 11mm 7mm 9mm; }
@@ -190,7 +200,7 @@
       <section>
         <h2>Competências</h2>
         <hr>
-        <ul class="lista">
+        <ul class="lista duas-colunas">
           <li>Java</li>
           <li>JavaScript e TypeScript</li>
           <li>Python</li>
@@ -215,17 +225,36 @@
       <section>
         <h2>Certificações</h2>
         <hr>
-        <div class="cert">
-          <b>Especialista em Algoritmos e Programação</b>
-          <span>Universidade São Judas Tadeu · 160h · 2026</span>
+        <div class="cert-grupo">
+          <b>Universidade São Judas Tadeu</b>
+          <ul>
+            <li>Especialista em Algoritmos e Programação <span>(160h)</span></li>
+            <li>Fundamentos em UX Design e IHC <span>(160h)</span></li>
+          </ul>
         </div>
-        <div class="cert">
-          <b>Fundamentos em UX Design e Interação Humano-Computador</b>
-          <span>Universidade São Judas Tadeu · 160h · 2026</span>
+        <div class="cert-grupo">
+          <b>Fundação Bradesco · Escola Virtual</b>
+          <p>
+            AI-900: Fundamentos de IA no Azure <span>(16h)</span>; Soluções de IA no GitHub <span>(15h)</span>;
+            Fluência em IA <span>(4h)</span>; IA para PMEs <span>(4h)</span>;
+            IA na Prática: Dados Estruturados <span>(2h)</span>; Introdução ao Scratch <span>(6h)</span>;
+            Excel 2016 Intermediário <span>(20h)</span>; Excel na Prática <span>(16h)</span>;
+            Word 2016 Intermediário <span>(12h)</span>
+          </p>
         </div>
-        <div class="cert">
-          <b>Python</b>
-          <span>Santander Open Academy · 8h · 2026</span>
+        <div class="cert-grupo">
+          <b>DIO</b>
+          <p>
+            Fundamentos da IA Moderna: ML, LLMs, IA Generativa e Agentes <span>(2h)</span>;
+            Estudos e Carreira com IA <span>(2h)</span>; Bootcamp Itaú: Java com IA <span>(1h)</span>
+          </p>
+        </div>
+        <div class="cert-grupo">
+          <b>Santander Open Academy</b>
+          <p>
+            Python <span>(8h)</span>; Prompting Responsável (Microsoft) <span>(8h)</span>; Excel <span>(8h)</span>;
+            English Fundamentals <span>(8h)</span>; Publicidade Digital: Dados, IA e Legalidade <span>(8h)</span>
+          </p>
         </div>
       </section>
     </aside>
@@ -307,7 +336,7 @@
             <span class="item-titulo">Bacharelado em Ciência da Computação</span>
             <span class="item-data">2026 – cursando</span>
           </div>
-          <div class="item-sub">Universidade São Judas Tadeu · 2º semestre</div>
+          <div class="item-sub">Universidade São Judas Tadeu · 3º semestre</div>
           <ul class="bullets">
             <li>Disciplinas atuais: Matemática Computacional Aplicada; Projeto e Engenharia de Software.</li>
           </ul>
